@@ -1,0 +1,46 @@
+<%= form_with(model: page, class: "contents") do |form| %>
+  <% if page.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-lg mt-3">
+      <h2><%= pluralize(page.errors.count, "error") %> prohibited this page from being saved:</h2>
+
+      <ul class="list-disc list-inside ml-4">
+        <% page.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label :name, class: "block font-medium mb-1" %>
+    <%= form.text_field :name, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full focus:border-blue-500 focus:ring-blue-500" %>
+  </div>
+  
+  <div class="my-5">
+    <%= form.label :url, class: "block font-medium mb-1" %>
+    <%= form.text_field :url, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full focus:border-blue-500 focus:ring-blue-500" %>
+  </div>
+
+
+  <div class="my-5">
+    <%= form.label :check_type, class: "block font-medium mb-1" %>
+    <%= form.select :check_type,
+                    [%W[Text text], %W[Exists exists], %W[Not_exists not_exists]],
+                    {},
+                    class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full bg-white focus:border-blue-500 focus:ring-blue-500" %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :selector, class: "block font-medium mb-1" %>
+    <%= form.text_field :selector, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full focus:border-blue-500 focus:ring-blue-500" %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :match_text, class: "block font-medium mb-1" %>
+    <%= form.text_field :match_text, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full focus:border-blue-500 focus:ring-blue-500" %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit class: "rounded-lg py-3 px-5 bg-blue-600 text-white inline-block font-medium cursor-pointer hover:bg-blue-700" %>
+  </div>
+<% end %>

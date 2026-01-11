@@ -1,0 +1,11 @@
+<% content_for :title, "New page" %>
+
+<div class="mx-auto md:w-2/3 w-full max-w-2xl">
+  <h1 class="font-bold text-4xl mb-8">New page</h1>
+
+  <%= render "form", page: @page %>
+
+  <div class="mt-8">
+    <%= link_to "Back to pages", pages_path, class: "rounded-lg py-3 px-5 bg-gray-100 text-gray-800 font-medium hover:bg-gray-200 inline-block" %>
+  </div>
+</div>

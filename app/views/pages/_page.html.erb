@@ -1,0 +1,46 @@
+<div id="<%= dom_id page %>" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
+
+  <div class="sm:col-span-2">
+    <strong class="block text-sm font-medium text-gray-500 mb-1">Name</strong>
+    <div class="text-lg font-bold text-gray-900">
+      <%= page.name %>
+    </div>
+  </div>
+
+  <div class="sm:col-span-2">
+    <strong class="block text-sm font-medium text-gray-500 mb-1">Url</strong>
+    <a href="<%= page.url %>" target="_blank" class="text-blue-600 hover:text-blue-800 hover:underline break-all">
+      <%= page.url %>
+    </a>
+  </div>
+
+  <div>
+    <strong class="block text-sm font-medium text-gray-500 mb-1">Check type</strong>
+    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800 uppercase tracking-wide">
+      <%= page.check_type %>
+    </span>
+  </div>
+
+  <div>
+    <strong class="block text-sm font-medium text-gray-500 mb-1">Selector</strong>
+    <% if page.selector.present? %>
+      <code class="text-sm font-mono bg-gray-100 text-pink-600 px-2 py-1 rounded border border-gray-200">
+        <%= page.selector %>
+      </code>
+    <% else %>
+      <span class="text-gray-400 italic">N/A</span>
+    <% end %>
+  </div>
+
+  <div class="sm:col-span-2">
+    <strong class="block text-sm font-medium text-gray-500 mb-1">Match text</strong>
+    <% if page.match_text.present? %>
+      <div class="bg-gray-50 rounded-md border border-gray-100 p-3 text-sm text-gray-700 font-mono">
+        <%= page.match_text %>
+      </div>
+    <% else %>
+      <span class="text-gray-400 italic">N/A</span>
+    <% end %>
+  </div>
+
+</div>

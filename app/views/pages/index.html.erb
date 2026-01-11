@@ -1,0 +1,22 @@
+<% content_for :title, "Pages" %>
+
+<div class="w-full">
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="font-bold text-4xl">Pages</h1>
+    <%= link_to "New page", new_page_path, class: "rounded-lg py-3 px-5 bg-blue-600 text-white block font-medium hover:bg-blue-700 transition duration-150" %>
+  </div>
+
+  <div id="pages" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <% @pages.each do |page| %>
+      <div class="bg-white rounded-xl shadow border border-gray-100 p-6 hover:shadow-md transition duration-200 flex flex-col justify-between">
+        <div class="prose max-w-none mb-4">
+          <%= render page %>
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-gray-100">
+          <%= link_to "Show this page", page, class: "text-blue-600 hover:text-blue-800 font-medium text-sm" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
